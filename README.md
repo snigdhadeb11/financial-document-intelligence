@@ -16,10 +16,13 @@ financial reports using natural language.
 - Page-level source references
 - Configurable line-based text chunking
 - Page metadata preservation during chunking
+- Configurable overlapping text chunking
+- Multi-keyword chunk-based retrieval
+- Comparison of overlapping and non-overlapping retrieval
 
 ## Upcoming Features
 
-- Overlapping and token-aware text chunking
+- Token-aware text chunking
 - Semantic embeddings
 - FAISS vector search
 - Retrieval-Augmented Generation

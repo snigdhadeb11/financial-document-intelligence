@@ -1,10 +1,15 @@
 from document_loader import load_pdf
 
 
-def create_chunks(pages, chunk_size=2):
+def create_chunks(pages, chunk_size=2, overlap=0):
 
     if chunk_size < 1:
         raise ValueError("Use at least one line per chunk.")
+
+    if not 0 <= overlap < chunk_size:
+        raise ValueError("Overlap must be between 0 and chunk_size - 1.")
+
+    step = chunk_size - overlap
 
     chunks = []
 
@@ -12,7 +17,7 @@ def create_chunks(pages, chunk_size=2):
 
         lines = page.splitlines()
 
-        for start in range(0, len(lines), chunk_size):
+        for start in range(0, len(lines), step):
 
             group = lines[start:start + chunk_size]
 
@@ -24,6 +29,9 @@ def create_chunks(pages, chunk_size=2):
                     "text": text
                 })
 
+            if start + chunk_size >= len(lines):
+                break
+
     return chunks
 
 
@@ -31,7 +39,7 @@ if __name__ == "__main__":
 
     pages = load_pdf("reports/practice.pdf")
 
-    chunks = create_chunks(pages, chunk_size=2)
+    chunks = create_chunks(pages, chunk_size=2, overlap=1)
 
     print("Total chunks:", len(chunks))
 
