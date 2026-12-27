@@ -14,10 +14,12 @@ financial reports using natural language.
 - Multi-page text extraction
 - Case-insensitive keyword search
 - Page-level source references
+- Configurable line-based text chunking
+- Page metadata preservation during chunking
 
 ## Upcoming Features
 
-- Text chunking and metadata management
+- Overlapping and token-aware text chunking
 - Semantic embeddings
 - FAISS vector search
 - Retrieval-Augmented Generation
