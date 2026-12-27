@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/
+
+# Financial documents
+reports/*
+!reports/annual.txt
+
+# Downloaded AI models
+models/
+*.safetensors
+
+# Vector indexes
+*.faiss
+vector_store/
+
+# Logs
+*.log
